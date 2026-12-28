@@ -66,19 +66,49 @@ namespace FF1Lib
 		public TouchMode TouchMode { get; set; } = TouchMode.Standard;
 		public RibbonMode RibbonMode { get; set; } = RibbonMode.Vanilla;
 
+		#region Archipelago
 		public bool Archipelago { get; set; } = false;
 		public bool? ArchipelagoGold { get; set; } = false;
 		public bool? ArchipelagoConsumables { get; set; } = false;
 		public bool? ArchipelagoShards { get; set; } = false;
-		/* legacy Archipelago equipment option
-		public ArchipelagoEquipment ArchipelagoEquipment { get; set; } = ArchipelagoEquipment.None;
-		*/
+
 		public bool? ArchipelagoEquipment { get; set; } = false;
 		public bool? ArchipelagoCommonEquipment { get; set; } = false;
 		public bool? ArchipelagoRareEquipment { get; set; } = false;
 		public bool? ArchipelagoLegendaryEquipment { get; set; } = false;
 		public bool? ArchipelagoCasterEquipment { get; set; } = false;
 		public bool? ArchipelagoIncentiveEquipment { get; set; } = false;
+
+
+		public bool ArchipelagoProgression { get; set; } = true;
+		public bool ArchipelagoProgressionCustom { get; set; } = false;
+		public bool? ArchipelagoProgressionRandom { get; set; } = false;
+		public bool? ArchipelagoProgressionRandomLow { get; set; } = false;
+		public bool? ArchipelagoProgressionRandomMiddle { get; set; } = false;
+		public bool? ArchipelagoProgressionRandomHigh { get; set; } = false;
+		public bool? ArchipelagoProgressionRandomRange { get; set; } = false;
+
+
+		[IntegerFlag(0, 99, 1)]
+		public int ArchipelagoProgressionSlider { get; set; } = 50;
+		[IntegerFlag(0, 99, 1)]
+		public int ArchipelagoProgressionWeight { get; set; } = 25;
+		[IntegerFlag(0, 99, 1)]
+		public int ArchipelagoProgressionRandomWeight { get; set; } = 25;
+		[IntegerFlag(0, 99, 1)]
+		public int ArchipelagoProgressionRandomLowWeight { get; set; } = 25;
+		[IntegerFlag(0, 99, 1)]
+		public int ArchipelagoProgressionRandomMiddleWeight { get; set; } = 25;
+		[IntegerFlag(0, 99, 1)]
+		public int ArchipelagoProgressionRandomHighWeight { get; set; } = 25;
+		[IntegerFlag(0, 99, 1)]
+		public int ArchipelagoProgressionRandomRangeLow { get; set; } = 25;
+		[IntegerFlag(0, 99, 1)]
+		public int ArchipelagoProgressionRandomRangeHigh { get; set; } = 75;
+		[IntegerFlag(0, 99, 1)]
+		public int ArchipelagoProgressionRandomRangeWeight { get; set; } = 25;
+
+		#endregion
 
 		public ItemMagicMode ItemMagicMode { get; set; } = ItemMagicMode.Vanilla;
 		public ItemMagicPool ItemMagicPool { get; set; } = ItemMagicPool.All;
