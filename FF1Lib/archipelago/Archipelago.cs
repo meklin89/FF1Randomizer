@@ -194,6 +194,7 @@ namespace FF1Lib
 				options = new ArchipelagoFFROptions
 				{
 					progression_balancing = GetProgressionBalance(),
+					accessibility = GetAccessibility(),
 					items = logic.RewardSources.GroupBy(r => GetItemId(r.RewardSource.Item)).ToDictionary(
 						r => GetItemName(r.First().RewardSource.Item),
 						r => new ArchipelagoItem {
@@ -398,12 +399,9 @@ namespace FF1Lib
 			var progression_balance = new Dictionary<string, int>();
 			int randomProg = RandomNumberGenerator.GetInt32(0, 99);
 
-			if (flags.ArchipelagoProgression)
-			{
-				progression_balance[flags.ArchipelagoProgressionSlider.ToString()] = flags.ArchipelagoProgressionWeight;
-			}
+			progression_balance[flags.ArchipelagoProgression.ToString()] = flags.ArchipelagoProgressionWeight;
 
-			if (flags.ArchipelagoProgressionCustom)
+			if (flags.ArchipelagoCustom == true)
 			{
 				if (flags.ArchipelagoProgressionRandom == true)
 				{
@@ -429,6 +427,44 @@ namespace FF1Lib
 
 			return progression_balance;
 		}
+
+		public Dictionary<string, int> GetAccessibility()
+		{
+			var accessibility_balance = new Dictionary<string, int>();
+
+			if ((flags.ArchipelagoAccessibilityFull == false) && (flags.ArchipelagoAccessibilityMinimal == false) && (flags.ArchipelagoAccessibilityRandom == false))
+			{
+				switch (flags.ArchipelagoAccessibilityDropdown)
+				{
+					case ArchipelagoAccessibilityDropdown.Full:
+						accessibility_balance["full"] = flags.ArchipelagoAccessibilityFullWeight;
+						break;
+					case ArchipelagoAccessibilityDropdown.Minimal:
+						accessibility_balance["minimal"] = flags.ArchipelagoAccessibilityMinimalWeight;
+						break;
+					case ArchipelagoAccessibilityDropdown.Random:
+						accessibility_balance["random"] = flags.ArchipelagoAccessibilityRandomWeight;
+						break;
+				}
+			}
+			else
+			{
+				if (flags.ArchipelagoAccessibilityFull == true)
+				{
+					accessibility_balance["full"] = flags.ArchipelagoAccessibilityFullWeight;
+				}
+				if (flags.ArchipelagoAccessibilityMinimal == true)
+				{
+					accessibility_balance["minimal"] = flags.ArchipelagoAccessibilityMinimalWeight;
+				}
+				if (flags.ArchipelagoAccessibilityRandom == true)
+				{
+					accessibility_balance["random"] = flags.ArchipelagoAccessibilityRandomWeight;
+				}
+			}
+
+			return accessibility_balance;
+		}
 	}
 
 	public class ArchipelagoOptions
@@ -444,6 +480,7 @@ namespace FF1Lib
 	public class ArchipelagoFFROptions
 	{
 		public Dictionary<string, int> progression_balancing { get; set; }
+		public Dictionary<string, int> accessibility { get; set; }
 		public List<string> priority_locations { get; set; }
 		public Dictionary<string, ArchipelagoItem> items { get; set; }
 		public Dictionary<string, int> locations { get; set; }
@@ -455,5 +492,12 @@ namespace FF1Lib
 		public int id { get; set; }
 		public int count { get; set; }
 		public bool incentive { get; set; }
+	}
+
+	public enum ArchipelagoAccessibilityDropdown
+	{
+		Full,
+		Minimal,
+		Random
 	}
 }

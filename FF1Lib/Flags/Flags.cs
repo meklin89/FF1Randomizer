@@ -66,8 +66,11 @@ namespace FF1Lib
 		public TouchMode TouchMode { get; set; } = TouchMode.Standard;
 		public RibbonMode RibbonMode { get; set; } = RibbonMode.Vanilla;
 
+
 		#region Archipelago
 		public bool Archipelago { get; set; } = false;
+		public bool ArchipelagoWeights { get; set; } = false;
+		public bool ArchipelagoCustom { get; set; } = false;
 		public bool? ArchipelagoGold { get; set; } = false;
 		public bool? ArchipelagoConsumables { get; set; } = false;
 		public bool? ArchipelagoShards { get; set; } = false;
@@ -80,8 +83,8 @@ namespace FF1Lib
 		public bool? ArchipelagoIncentiveEquipment { get; set; } = false;
 
 
-		public bool ArchipelagoProgression { get; set; } = true;
-		public bool ArchipelagoProgressionCustom { get; set; } = false;
+		[IntegerFlag(0, 99, 1)]
+		public int ArchipelagoProgression { get; set; } = 50;
 		public bool? ArchipelagoProgressionRandom { get; set; } = false;
 		public bool? ArchipelagoProgressionRandomLow { get; set; } = false;
 		public bool? ArchipelagoProgressionRandomMiddle { get; set; } = false;
@@ -90,9 +93,7 @@ namespace FF1Lib
 
 
 		[IntegerFlag(0, 99, 1)]
-		public int ArchipelagoProgressionSlider { get; set; } = 50;
-		[IntegerFlag(0, 99, 1)]
-		public int ArchipelagoProgressionWeight { get; set; } = 25;
+		public int ArchipelagoProgressionWeight { get; set; } = 50;
 		[IntegerFlag(0, 99, 1)]
 		public int ArchipelagoProgressionRandomWeight { get; set; } = 25;
 		[IntegerFlag(0, 99, 1)]
@@ -102,11 +103,23 @@ namespace FF1Lib
 		[IntegerFlag(0, 99, 1)]
 		public int ArchipelagoProgressionRandomHighWeight { get; set; } = 25;
 		[IntegerFlag(0, 99, 1)]
+		public int ArchipelagoProgressionRandomRangeWeight { get; set; } = 25;
+		[IntegerFlag(0, 99, 1)]
 		public int ArchipelagoProgressionRandomRangeLow { get; set; } = 25;
 		[IntegerFlag(0, 99, 1)]
 		public int ArchipelagoProgressionRandomRangeHigh { get; set; } = 75;
+
+
+		public ArchipelagoAccessibilityDropdown ArchipelagoAccessibilityDropdown { get; set; } = ArchipelagoAccessibilityDropdown.Full;
+		public bool? ArchipelagoAccessibilityFull { get; set; } = false;
+		public bool? ArchipelagoAccessibilityMinimal { get; set; } = false;
+		public bool? ArchipelagoAccessibilityRandom { get; set; } = false;
 		[IntegerFlag(0, 99, 1)]
-		public int ArchipelagoProgressionRandomRangeWeight { get; set; } = 25;
+		public int ArchipelagoAccessibilityFullWeight { get; set; } = 25;
+		[IntegerFlag(0, 99, 1)]
+		public int ArchipelagoAccessibilityMinimalWeight { get; set; } = 25;
+		[IntegerFlag(0, 99, 1)]
+		public int ArchipelagoAccessibilityRandomWeight { get; set; } = 25;
 
 		#endregion
 
