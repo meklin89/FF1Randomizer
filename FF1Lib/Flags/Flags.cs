@@ -837,7 +837,7 @@ namespace FF1Lib
 		public bool? TouchIncludeBosses { get; set; } = false;
 
 		public bool? Lockpicking { get; set; } = false;
-		// Done
+		public bool? LockpickingInToFR { get; set; } = true;
 		public bool? ReducedLuck { get; set; } = false;
 
 		[IntegerFlag(1, 50)]
@@ -857,5 +857,6 @@ namespace FF1Lib
 		public bool ProcgenWaterfallSpoiler { get; set; } = false;
 		public bool? ObfuscateItemNames { get; set; } = false;
 		public ThrowMode Throw { get; set; } = ThrowMode.Off;
+		public bool Dragoon { get; set; } = false;
 	}
 }

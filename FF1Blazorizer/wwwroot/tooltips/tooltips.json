@@ -2563,6 +2563,11 @@
 		"description": "Having a thief in the party, when they reach the required level, allows players to open all locked doors. (Selecting level 1 will allow the thief to always unlock doors.)\n\n Enabling this flag also adds a -10 level requirement bonus and a +10 level requirement malus to blursed classes."
 	},
 	{
+		"Id": "LockpickingInToFR",
+		"title": "Allow Lockpicking in ToFR",
+		"description": "When enabled, allows the thief (or lockpicking class in Transmooglifier) to open locked doors in ToFR.\nWhen not enabled, posession of the Mystic KEY will always be needed to unlock locked doors in ToFR.\nDoes not affect Unlocked ToFR"
+	},
+	{
 		"Id": "ReducedLuckCheckBox",
 		"title": "Reduced Starting Luck",
 		"screenshot": "ReducedLuck.png",
@@ -2930,7 +2935,15 @@
 	{
 		"Id": "throwDropDown",
 		"title": "Throw",
-		"description": "Off: Vanilla behavior\nBlursing: Adds a Throw blursing.\nNinja only: Always add the Throw command to the Ninja."
+		"screenshot": "throwDropDown.png",
+		"description": "Off: Vanilla behavior\nBlursing: Adds a Throw blursing, which can be assigned to any character.\nNinja only: Always add the Throw command to the Ninja.\n\nThrowing a weapon removes it from your inventory. It always hits and crits, dealing (Hits × 2 × Weapon Attack) plus any matching type/element bonus once, ignoring Strength and enemy Absorb."
+	},
+  {
+		"Id": "dragoonCheckBox",
+		"title": "Dragoon",
+		"screenshot": "dragoonCheckBox.png",
+		"description": "Adds a Dragoon blursing, which can be assigned to any character. This gives the character the JUMP command in battle.\n\nJumping always hits and crits on landing, dealing (Hits × 2 × Base Damage) minus enemy Absorb, where Base Damage includes Strength, Weapon Attack, and any matching type/element bonus."
+
 	},
 	{
 		"Id": "archipelagoBasicPresetToolTipBox",
