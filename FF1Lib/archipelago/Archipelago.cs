@@ -25,10 +25,11 @@ namespace FF1Lib
 		OwLocationData locations;
 		ItemPlacement itemPlacement;
 		Blob seed;
+		MT19337 rng;
 
 		public string Json { get; private set; }
 
-		public Archipelago(FF1Rom _rom, ItemPlacement _itemPlacement, SanityCheckerV2 checker, ExpChests _expChests, PlacementContext _incentivesData, OwLocationData _locations, Blob _seed, Flags _flags, Flags _originflags, Preferences _preferences)
+		public Archipelago(FF1Rom _rom, ItemPlacement _itemPlacement, SanityCheckerV2 checker, ExpChests _expChests, PlacementContext _incentivesData, OwLocationData _locations, Blob _seed, Flags _flags, Flags _originflags, Preferences _preferences, MT19337 _rng)
 		{
 			rom = _rom;
 			expChests = _expChests;
@@ -39,6 +40,7 @@ namespace FF1Lib
 			seed = _seed;
 			locations = _locations;
 			preferences = _preferences;
+			rng = _rng;
 			var generatedPlacement = itemPlacement.PlacedItems;
 
 			var kiPlacement = generatedPlacement.Where(r => ItemLists.AllQuestItems.Contains(r.Item) && r.Item != Item.Bridge).ToList();
@@ -397,7 +399,7 @@ namespace FF1Lib
 		private Dictionary<string, int> GetProgressionBalance()
 		{
 			var progression_balance = new Dictionary<string, int>();
-			int randomProg = RandomNumberGenerator.GetInt32(0, 99);
+			int randomProg = rng.Between(0, 99);
 
 			progression_balance[flags.ArchipelagoProgression.ToString()] = flags.ArchipelagoProgressionWeight;
 
