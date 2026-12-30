@@ -150,7 +150,7 @@ namespace FF1Lib
 
 		public int IncentivizedShardCountMin => (ArchipelagoShards != false) ? Math.Min(ShardCount.GoalRange().Min, ShardPoolSize) : 0;
 		public int IncentivizedShardCountMax => (ArchipelagoShards != false) ? Math.Min(ShardCount.GoalRange().Max, ShardPoolSize) : 0;
-		public int IncentivizedItemCountMin => IncentivizedShardCountMin + ItemIncentives.Count(item => item.Enabled == true);
+		public int IncentivizedItemCountMin => ArchipelagoShards == null ? ItemIncentives.Count(item => item.Enabled == true) : IncentivizedShardCountMin + ItemIncentives.Count(item => item.Enabled == true);
 		public int IncentivizedItemCountMax => IncentivizedShardCountMax + ItemIncentives.Count(item => item.Enabled != false);
 
 		public string IncentivizedItems => string.Concat(ItemIncentives
